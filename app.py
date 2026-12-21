@@ -376,7 +376,7 @@ with left:
         )
 
         prediksi_button = st.button(
-            "🌧️ Prediksi Sekarang",
+            "Prediksi Sekarang",
             use_container_width=True
         )
 
@@ -454,9 +454,7 @@ with right:
 
             <div style="text-align:center; padding-top:40px;">
 
-                <div style="font-size:65px;">
-                    🌤️
-                </div>
+            
 
                 <div style="font-size:22px; font-weight:700; color:white;">
                     Siap memprediksi!
@@ -613,7 +611,7 @@ if st.session_state.history:
         )
 
     with col2:
-        if st.button("🗑 Hapus riwayat"):
+        if st.button("Hapus riwayat"):
             st.session_state.history = []
             st.rerun()
 

@@ -456,7 +456,7 @@ with right:
 
             
 
-                <div style="font-size:22px; font-weight:700; color:white;">
+                <div style="font-size:55px; font-weight:700; color:white;">
                     Siap memprediksi!
                 </div>
 

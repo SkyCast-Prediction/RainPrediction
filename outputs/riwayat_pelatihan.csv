@@ -1,0 +1,18 @@
+waktu,kota,baris_baru,tahap,model_kandidat,f1_val,auc_val,brier_val,acc_test,f1_test,auc_test,brier_test,status_promosi,alasan
+2026-12-21 18:40:28,Jakarta,0,S6_meteorologi,-,,,,,,,,DILEWATI,Data sudah mutakhir (0 baris baru).
+2026-12-21 18:41:11,Jakarta,0,S6_meteorologi,Logistic Regression,0.8928,0.8732,0.1207,0.8172,0.8875,0.8135,0.1408,DIPROMOSIKAN,"Membaik/setara di validasi: F1 0.8920->0.8928, AUC 0.8734->0.8732, Brier 0.1195->0.1207."
+2026-12-21 18:46:49,Jakarta,0,S6_meteorologi,-,,,,,,,,DILEWATI,Data sudah mutakhir (0 baris baru).
+2026-12-21 18:46:49,Bandung,0,S6_meteorologi,-,,,,,,,,DILEWATI,Data sudah mutakhir (0 baris baru).
+2026-12-21 18:46:49,Medan,0,S6_meteorologi,-,,,,,,,,DILEWATI,Data sudah mutakhir (0 baris baru).
+2026-12-21 18:46:49,Pontianak,0,S6_meteorologi,-,,,,,,,,DILEWATI,Data sudah mutakhir (0 baris baru).
+2026-12-21 18:46:49,Denpasar,0,S6_meteorologi,-,,,,,,,,DILEWATI,Data sudah mutakhir (0 baris baru).
+2026-12-21 18:47:25,Jakarta,0,S6_meteorologi,-,,,,,,,,DILEWATI,Data sudah mutakhir (0 baris baru).
+2026-12-21 18:47:25,Bandung,0,S6_meteorologi,-,,,,,,,,DILEWATI,Data sudah mutakhir (0 baris baru).
+2026-12-21 18:47:25,Medan,0,S6_meteorologi,-,,,,,,,,DILEWATI,Data sudah mutakhir (0 baris baru).
+2026-12-21 18:47:25,Pontianak,0,S6_meteorologi,-,,,,,,,,DILEWATI,Data sudah mutakhir (0 baris baru).
+2026-12-21 18:47:25,Denpasar,0,S6_meteorologi,-,,,,,,,,DILEWATI,Data sudah mutakhir (0 baris baru).
+2026-12-21 18:49:53,Jakarta,0,S6_meteorologi,Ensemble Soft-Voting,0.892,0.8734,0.1195,0.8217,0.8896,0.8149,0.1357,DIPROMOSIKAN,"Membaik/setara di validasi: F1 0.8909->0.8920, AUC 0.8732->0.8734, Brier 0.1207->0.1195."
+2026-12-21 18:49:53,Bandung,0,S6_meteorologi,XGBoost,0.8596,0.8631,0.1418,0.7537,0.8152,0.8013,0.1717,DIPROMOSIKAN,"Membaik/setara di validasi: F1 0.8596->0.8596, AUC 0.8631->0.8631, Brier 0.1418->0.1418."
+2026-12-21 18:49:53,Medan,0,S6_meteorologi,Ensemble Soft-Voting,0.9425,0.7781,0.0889,0.9187,0.9574,0.7324,0.0739,DIPROMOSIKAN,"Membaik/setara di validasi: F1 0.9425->0.9425, AUC 0.7781->0.7781, Brier 0.0889->0.0889."
+2026-12-21 18:49:53,Pontianak,0,S6_meteorologi,XGBoost,0.9036,0.8233,0.1212,0.8131,0.8877,0.8026,0.135,DIPROMOSIKAN,"Membaik/setara di validasi: F1 0.9036->0.9036, AUC 0.8233->0.8233, Brier 0.1212->0.1212."
+2026-12-21 18:49:53,Denpasar,0,S6_meteorologi,Ensemble Soft-Voting,0.8682,0.797,0.1525,0.7542,0.8514,0.8099,0.1513,DITOLAK,"Dipertahankan model lama (tidak memenuhi syarat promosi): F1 0.8691 vs 0.8682, AUC 0.7969 vs 0.7970, Brier 0.1520 vs 0.1525."

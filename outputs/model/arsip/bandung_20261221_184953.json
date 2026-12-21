@@ -1,0 +1,176 @@
+{
+  "kota": "Bandung",
+  "koordinat": {
+    "latitude": -6.9175,
+    "longitude": 107.6191
+  },
+  "tahap_terbaik": "S6_meteorologi",
+  "model_terbaik": "XGBoost",
+  "terkalibrasi": false,
+  "fitur": [
+    "tavg",
+    "rh",
+    "angin_maks",
+    "cerah_jam",
+    "rr",
+    "hujan_hari_ini",
+    "tavg_lag1",
+    "rh_lag1",
+    "rr_lag1",
+    "angin_maks_lag1",
+    "cerah_jam_lag1",
+    "rh_lag2",
+    "rr_lag2",
+    "rr_lag3",
+    "tavg_delta1",
+    "rh_delta1",
+    "angin_maks_delta1",
+    "cerah_jam_delta1",
+    "tavg_roll3_mean",
+    "rh_roll3_mean",
+    "rr_roll3_sum",
+    "hari_hujan_roll3",
+    "cerah_roll3_mean",
+    "tavg_roll7_mean",
+    "rh_roll7_mean",
+    "rh_roll7_std",
+    "rr_roll7_sum",
+    "hari_hujan_roll7",
+    "angin_roll7_mean",
+    "doy_sin",
+    "doy_cos",
+    "tavg_rh_interaksi",
+    "tekanan_msl",
+    "tutupan_awan",
+    "titik_embun",
+    "tmax",
+    "tmin",
+    "depresi_embun",
+    "depresi_embun_lag1",
+    "depresi_embun_roll3_mean",
+    "rentang_suhu",
+    "rentang_suhu_roll3_mean",
+    "tekanan_delta24",
+    "tekanan_delta48",
+    "tekanan_roll7_dev",
+    "streak_hujan",
+    "streak_kering",
+    "arah_angin_sin",
+    "arah_angin_cos",
+    "tutupan_awan_delta1",
+    "tutupan_awan_roll3_mean",
+    "rh_ewma3",
+    "rh_ewma7",
+    "rr_ewma3",
+    "rr_ewma7",
+    "tekanan_ewma3",
+    "tutupan_awan_ewma3"
+  ],
+  "hyperparameter": {
+    "colsample_bytree": 0.8,
+    "learning_rate": 0.03,
+    "max_depth": 5,
+    "min_child_weight": 15,
+    "n_estimators": 150,
+    "reg_lambda": 2.0,
+    "subsample": 0.8
+  },
+  "ambang_optimal_val": 0.49,
+  "ambang_hujan_mm": 1.0,
+  "jumlah_data": {
+    "train": 5906,
+    "val": 1969,
+    "test": 1969
+  },
+  "rentang_tanggal": {
+    "train": [
+      "2000-01-07",
+      "2016-03-08"
+    ],
+    "val": [
+      "2016-03-09",
+      "2021-07-29"
+    ],
+    "test": [
+      "2021-07-30",
+      "2026-12-19"
+    ]
+  },
+  "metrik_val": {
+    "Accuracy": 0.8059928897917725,
+    "Precision": 0.8050964187327824,
+    "NPV": 0.8085106382978723,
+    "Recall": 0.9219242902208202,
+    "F1": 0.8595588235294118,
+    "Brier": 0.14176265232400848,
+    "Ambang": 0.49,
+    "AUC": 0.8631034079300866
+  },
+  "metrik_test": {
+    "Accuracy": 0.7536820721178263,
+    "Precision": 0.7776162790697675,
+    "NPV": 0.6981450252951096,
+    "Recall": 0.8566853482786229,
+    "F1": 0.8152380952380952,
+    "Brier": 0.17172669482021657,
+    "Ambang": 0.49,
+    "AUC": 0.8013088248376479
+  },
+  "metrik_test_ambang_05": {
+    "Accuracy": 0.7541899441340782,
+    "Precision": 0.7798098024871982,
+    "NPV": 0.6960132890365448,
+    "Recall": 0.8534827862289832,
+    "F1": 0.8149847094801224,
+    "Brier": 0.17172669482021657,
+    "Ambang": 0.5,
+    "AUC": 0.8013088248376479
+  },
+  "baseline_mayoritas_test": {
+    "Accuracy": 0.6343321482986287,
+    "Precision": 0.6343321482986287,
+    "NPV": 0.0,
+    "Recall": 1.0,
+    "F1": 0.776258545680547,
+    "Brier": 0.3656678517013712,
+    "Ambang": 0.5,
+    "AUC": 0.5
+  },
+  "baseline_persistensi_test": {
+    "Accuracy": 0.7323514474352463,
+    "Precision": 0.7892628205128205,
+    "NPV": 0.6338418862690708,
+    "Recall": 0.7886309047237791,
+    "F1": 0.7889467360833,
+    "Brier": 0.2676485525647537,
+    "Ambang": 0.5,
+    "AUC": 0.7116765634730005
+  },
+  "top_5_fitur": [
+    {
+      "fitur": "rr",
+      "kepentingan_mean": 0.053720420781069256,
+      "kepentingan_std": 0.006364464474315177
+    },
+    {
+      "fitur": "doy_cos",
+      "kepentingan_mean": 0.009581387332087877,
+      "kepentingan_std": 0.0007451666885894815
+    },
+    {
+      "fitur": "titik_embun",
+      "kepentingan_mean": 0.006253336002135024,
+      "kepentingan_std": 0.001861914429912331
+    },
+    {
+      "fitur": "tavg_rh_interaksi",
+      "kepentingan_mean": 0.004012988168312359,
+      "kepentingan_std": 0.001426648185301431
+    },
+    {
+      "fitur": "cerah_jam",
+      "kepentingan_mean": 0.0024137087447735684,
+      "kepentingan_std": 0.001156507385088533
+    }
+  ]
+}

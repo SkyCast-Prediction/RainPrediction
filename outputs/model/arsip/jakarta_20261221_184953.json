@@ -1,0 +1,171 @@
+{
+  "kota": "Jakarta",
+  "koordinat": {
+    "latitude": -6.2146,
+    "longitude": 106.8451
+  },
+  "tahap_terbaik": "S6_meteorologi",
+  "model_terbaik": "Logistic Regression",
+  "terkalibrasi": false,
+  "fitur": [
+    "tavg",
+    "rh",
+    "angin_maks",
+    "cerah_jam",
+    "rr",
+    "hujan_hari_ini",
+    "tavg_lag1",
+    "rh_lag1",
+    "rr_lag1",
+    "angin_maks_lag1",
+    "cerah_jam_lag1",
+    "rh_lag2",
+    "rr_lag2",
+    "rr_lag3",
+    "tavg_delta1",
+    "rh_delta1",
+    "angin_maks_delta1",
+    "cerah_jam_delta1",
+    "tavg_roll3_mean",
+    "rh_roll3_mean",
+    "rr_roll3_sum",
+    "hari_hujan_roll3",
+    "cerah_roll3_mean",
+    "tavg_roll7_mean",
+    "rh_roll7_mean",
+    "rh_roll7_std",
+    "rr_roll7_sum",
+    "hari_hujan_roll7",
+    "angin_roll7_mean",
+    "doy_sin",
+    "doy_cos",
+    "tavg_rh_interaksi",
+    "tekanan_msl",
+    "tutupan_awan",
+    "titik_embun",
+    "tmax",
+    "tmin",
+    "depresi_embun",
+    "depresi_embun_lag1",
+    "depresi_embun_roll3_mean",
+    "rentang_suhu",
+    "rentang_suhu_roll3_mean",
+    "tekanan_delta24",
+    "tekanan_delta48",
+    "tekanan_roll7_dev",
+    "streak_hujan",
+    "streak_kering",
+    "arah_angin_sin",
+    "arah_angin_cos",
+    "tutupan_awan_delta1",
+    "tutupan_awan_roll3_mean",
+    "rh_ewma3",
+    "rh_ewma7",
+    "rr_ewma3",
+    "rr_ewma7",
+    "tekanan_ewma3",
+    "tutupan_awan_ewma3"
+  ],
+  "hyperparameter": {
+    "clf__C": 0.1
+  },
+  "ambang_optimal_val": 0.28,
+  "ambang_hujan_mm": 1.0,
+  "diperbarui_pada": "2026-12-21 18:41:11",
+  "jumlah_data": {
+    "train": 5906,
+    "val": 1969,
+    "test": 1969
+  },
+  "rentang_tanggal": {
+    "train": [
+      "2000-01-07",
+      "2016-03-08"
+    ],
+    "val": [
+      "2016-03-09",
+      "2021-07-29"
+    ],
+    "test": [
+      "2021-07-30",
+      "2026-12-19"
+    ]
+  },
+  "metrik_val": {
+    "Accuracy": 0.8318943626206196,
+    "Precision": 0.8408536585365853,
+    "NPV": 0.7872340425531915,
+    "Recall": 0.9516908212560387,
+    "F1": 0.8928455810942052,
+    "Brier": 0.12067859266272325,
+    "Ambang": 0.28,
+    "AUC": 0.8731764612199394
+  },
+  "metrik_test": {
+    "Accuracy": 0.8171660741493144,
+    "Precision": 0.8352941176470589,
+    "NPV": 0.7026022304832714,
+    "Recall": 0.9466666666666667,
+    "F1": 0.8875,
+    "Brier": 0.1408245613897728,
+    "Ambang": 0.28,
+    "AUC": 0.8135366027007818
+  },
+  "metrik_test_ambang_05": {
+    "Accuracy": 0.7963433214829863,
+    "Precision": 0.860327868852459,
+    "NPV": 0.5765765765765766,
+    "Recall": 0.8746666666666667,
+    "F1": 0.8674380165289256,
+    "Brier": 0.1408245613897728,
+    "Ambang": 0.5,
+    "AUC": 0.8135366027007818
+  },
+  "baseline_mayoritas_test": {
+    "Accuracy": 0.7618080243778568,
+    "Precision": 0.7618080243778568,
+    "NPV": 0.0,
+    "Recall": 1.0,
+    "F1": 0.8648025367541078,
+    "Brier": 0.23819197562214323,
+    "Ambang": 0.5,
+    "AUC": 0.5
+  },
+  "baseline_persistensi_test": {
+    "Accuracy": 0.7800914169629254,
+    "Precision": 0.8559039359573049,
+    "NPV": 0.5382978723404256,
+    "Recall": 0.8553333333333333,
+    "F1": 0.855618539513171,
+    "Brier": 0.21990858303707467,
+    "Ambang": 0.5,
+    "AUC": 0.6973894811656005
+  },
+  "top_5_fitur": [
+    {
+      "fitur": "doy_cos",
+      "kepentingan_mean": 0.01518237384506036,
+      "kepentingan_std": 0.0033237566569365076
+    },
+    {
+      "fitur": "titik_embun",
+      "kepentingan_mean": 0.013070646766169114,
+      "kepentingan_std": 0.003188015817574098
+    },
+    {
+      "fitur": "tavg_delta1",
+      "kepentingan_mean": 0.007893390191897609,
+      "kepentingan_std": 0.002623996562482722
+    },
+    {
+      "fitur": "rh_delta1",
+      "kepentingan_mean": 0.007187775408670905,
+      "kepentingan_std": 0.002133444334972084
+    },
+    {
+      "fitur": "depresi_embun_lag1",
+      "kepentingan_mean": 0.006031556503198199,
+      "kepentingan_std": 0.0019721312095014143
+    }
+  ]
+}

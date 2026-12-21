@@ -1,0 +1,179 @@
+{
+  "kota": "Jakarta",
+  "koordinat": {
+    "latitude": -6.2146,
+    "longitude": 106.8451
+  },
+  "tahap_terbaik": "S6_meteorologi",
+  "model_terbaik": "Ensemble Soft-Voting",
+  "terkalibrasi": false,
+  "fitur": [
+    "tavg",
+    "rh",
+    "angin_maks",
+    "cerah_jam",
+    "rr",
+    "hujan_hari_ini",
+    "tavg_lag1",
+    "rh_lag1",
+    "rr_lag1",
+    "angin_maks_lag1",
+    "cerah_jam_lag1",
+    "rh_lag2",
+    "rr_lag2",
+    "rr_lag3",
+    "tavg_delta1",
+    "rh_delta1",
+    "angin_maks_delta1",
+    "cerah_jam_delta1",
+    "tavg_roll3_mean",
+    "rh_roll3_mean",
+    "rr_roll3_sum",
+    "hari_hujan_roll3",
+    "cerah_roll3_mean",
+    "tavg_roll7_mean",
+    "rh_roll7_mean",
+    "rh_roll7_std",
+    "rr_roll7_sum",
+    "hari_hujan_roll7",
+    "angin_roll7_mean",
+    "doy_sin",
+    "doy_cos",
+    "tavg_rh_interaksi",
+    "tekanan_msl",
+    "tutupan_awan",
+    "titik_embun",
+    "tmax",
+    "tmin",
+    "depresi_embun",
+    "depresi_embun_lag1",
+    "depresi_embun_roll3_mean",
+    "rentang_suhu",
+    "rentang_suhu_roll3_mean",
+    "tekanan_delta24",
+    "tekanan_delta48",
+    "tekanan_roll7_dev",
+    "streak_hujan",
+    "streak_kering",
+    "arah_angin_sin",
+    "arah_angin_cos",
+    "tutupan_awan_delta1",
+    "tutupan_awan_roll3_mean",
+    "rh_ewma3",
+    "rh_ewma7",
+    "rr_ewma3",
+    "rr_ewma7",
+    "tekanan_ewma3",
+    "tutupan_awan_ewma3"
+  ],
+  "hyperparameter": {
+    "anggota": [
+      "Logistic Regression",
+      "XGBoost",
+      "HistGradientBoosting"
+    ],
+    "bobot": [
+      0.3339,
+      0.3332,
+      0.3329
+    ]
+  },
+  "ambang_optimal_val": 0.37,
+  "ambang_hujan_mm": 1.0,
+  "jumlah_data": {
+    "train": 5906,
+    "val": 1969,
+    "test": 1969
+  },
+  "rentang_tanggal": {
+    "train": [
+      "2000-01-07",
+      "2016-03-08"
+    ],
+    "val": [
+      "2016-03-09",
+      "2021-07-29"
+    ],
+    "test": [
+      "2021-07-30",
+      "2026-12-19"
+    ]
+  },
+  "metrik_val": {
+    "Accuracy": 0.8303707465718639,
+    "Precision": 0.8389057750759878,
+    "NPV": 0.7870370370370371,
+    "Recall": 0.9523809523809523,
+    "F1": 0.892049127343245,
+    "Brier": 0.1195105680881182,
+    "Ambang": 0.37,
+    "AUC": 0.8734379147422625
+  },
+  "metrik_test": {
+    "Accuracy": 0.8217369222955815,
+    "Precision": 0.8421679571173317,
+    "NPV": 0.7034482758620689,
+    "Recall": 0.9426666666666667,
+    "F1": 0.8895879207297892,
+    "Brier": 0.13571631782510715,
+    "Ambang": 0.37,
+    "AUC": 0.8149424307036248
+  },
+  "metrik_test_ambang_05": {
+    "Accuracy": 0.8054850177755206,
+    "Precision": 0.8555060471037556,
+    "NPV": 0.6080402010050251,
+    "Recall": 0.896,
+    "F1": 0.8752849234776946,
+    "Brier": 0.13571631782510715,
+    "Ambang": 0.5,
+    "AUC": 0.8149424307036248
+  },
+  "baseline_mayoritas_test": {
+    "Accuracy": 0.7618080243778568,
+    "Precision": 0.7618080243778568,
+    "NPV": 0.0,
+    "Recall": 1.0,
+    "F1": 0.8648025367541078,
+    "Brier": 0.23819197562214323,
+    "Ambang": 0.5,
+    "AUC": 0.5
+  },
+  "baseline_persistensi_test": {
+    "Accuracy": 0.7800914169629254,
+    "Precision": 0.8559039359573049,
+    "NPV": 0.5382978723404256,
+    "Recall": 0.8553333333333333,
+    "F1": 0.855618539513171,
+    "Brier": 0.21990858303707467,
+    "Ambang": 0.5,
+    "AUC": 0.6973894811656005
+  },
+  "top_5_fitur": [
+    {
+      "fitur": "doy_cos",
+      "kepentingan_mean": 0.012262828713575114,
+      "kepentingan_std": 0.003273527926602299
+    },
+    {
+      "fitur": "rr",
+      "kepentingan_mean": 0.011283866382373909,
+      "kepentingan_std": 0.0021661265024234327
+    },
+    {
+      "fitur": "tavg_rh_interaksi",
+      "kepentingan_mean": 0.005029992892679547,
+      "kepentingan_std": 0.0028147610454216172
+    },
+    {
+      "fitur": "titik_embun",
+      "kepentingan_mean": 0.00366453447050471,
+      "kepentingan_std": 0.0013532657835482987
+    },
+    {
+      "fitur": "rh_delta1",
+      "kepentingan_mean": 0.0021205401563611503,
+      "kepentingan_std": 0.0009309699659582243
+    }
+  ]
+}

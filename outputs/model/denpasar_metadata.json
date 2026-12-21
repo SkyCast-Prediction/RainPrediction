@@ -1,0 +1,149 @@
+{
+  "kota": "Denpasar",
+  "koordinat": {
+    "latitude": -8.65,
+    "longitude": 115.2167
+  },
+  "tahap_terbaik": "S5_temporal",
+  "model_terbaik": "Gradient Boosting",
+  "terkalibrasi": false,
+  "fitur": [
+    "tavg",
+    "rh",
+    "angin_maks",
+    "cerah_jam",
+    "rr",
+    "hujan_hari_ini",
+    "tavg_lag1",
+    "rh_lag1",
+    "rr_lag1",
+    "angin_maks_lag1",
+    "cerah_jam_lag1",
+    "rh_lag2",
+    "rr_lag2",
+    "rr_lag3",
+    "tavg_delta1",
+    "rh_delta1",
+    "angin_maks_delta1",
+    "cerah_jam_delta1",
+    "tavg_roll3_mean",
+    "rh_roll3_mean",
+    "rr_roll3_sum",
+    "hari_hujan_roll3",
+    "cerah_roll3_mean",
+    "tavg_roll7_mean",
+    "rh_roll7_mean",
+    "rh_roll7_std",
+    "rr_roll7_sum",
+    "hari_hujan_roll7",
+    "angin_roll7_mean",
+    "doy_sin",
+    "doy_cos",
+    "tavg_rh_interaksi"
+  ],
+  "hyperparameter": {
+    "learning_rate": 0.03,
+    "max_depth": 2,
+    "min_samples_leaf": 25,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "ambang_optimal_val": 0.33,
+  "ambang_hujan_mm": 1.0,
+  "jumlah_data": {
+    "train": 5906,
+    "val": 1969,
+    "test": 1969
+  },
+  "rentang_tanggal": {
+    "train": [
+      "2000-01-07",
+      "2016-03-08"
+    ],
+    "val": [
+      "2016-03-09",
+      "2021-07-29"
+    ],
+    "test": [
+      "2021-07-30",
+      "2026-12-19"
+    ]
+  },
+  "metrik_val": {
+    "Accuracy": 0.7846622651091925,
+    "Precision": 0.7976190476190477,
+    "NPV": 0.6731707317073171,
+    "Recall": 0.9545454545454546,
+    "F1": 0.8690549722050649,
+    "Brier": 0.15197043158688806,
+    "Ambang": 0.33,
+    "AUC": 0.7969080218741006
+  },
+  "metrik_test": {
+    "Accuracy": 0.760284408329101,
+    "Precision": 0.7577262693156733,
+    "NPV": 0.7898089171974523,
+    "Recall": 0.9765291607396871,
+    "F1": 0.853325046612803,
+    "Brier": 0.1527165176737162,
+    "Ambang": 0.33,
+    "AUC": 0.8073607401923752
+  },
+  "metrik_test_ambang_05": {
+    "Accuracy": 0.7775520568816658,
+    "Precision": 0.8082802547770701,
+    "NPV": 0.656641604010025,
+    "Recall": 0.9025604551920341,
+    "F1": 0.8528225806451613,
+    "Brier": 0.1527165176737162,
+    "Ambang": 0.5,
+    "AUC": 0.8073607401923752
+  },
+  "baseline_mayoritas_test": {
+    "Accuracy": 0.7140680548501778,
+    "Precision": 0.7140680548501778,
+    "NPV": 0.0,
+    "Recall": 1.0,
+    "F1": 0.8331851851851851,
+    "Brier": 0.28593194514982223,
+    "Ambang": 0.5,
+    "AUC": 0.5
+  },
+  "baseline_persistensi_test": {
+    "Accuracy": 0.7531742001015744,
+    "Precision": 0.8271692745376956,
+    "NPV": 0.5683836589698046,
+    "Recall": 0.8271692745376956,
+    "F1": 0.8271692745376956,
+    "Brier": 0.2468257998984256,
+    "Ambang": 0.5,
+    "AUC": 0.6977764667537502
+  },
+  "top_5_fitur": [
+    {
+      "fitur": "rr",
+      "kepentingan_mean": 0.16255138470245512,
+      "kepentingan_std": 0.014222813851019778
+    },
+    {
+      "fitur": "tavg_rh_interaksi",
+      "kepentingan_mean": 0.009925111612500582,
+      "kepentingan_std": 0.0017302408892798382
+    },
+    {
+      "fitur": "tavg_delta1",
+      "kepentingan_mean": 0.0033558916493384716,
+      "kepentingan_std": 0.0005703819418742121
+    },
+    {
+      "fitur": "rr_roll7_sum",
+      "kepentingan_mean": 0.002340072614448596,
+      "kepentingan_std": 0.002008980410944533
+    },
+    {
+      "fitur": "doy_cos",
+      "kepentingan_mean": 0.0022704016534062952,
+      "kepentingan_std": 0.0021122947706220746
+    }
+  ]
+}

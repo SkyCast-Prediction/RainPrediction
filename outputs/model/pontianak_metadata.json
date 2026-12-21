@@ -1,0 +1,177 @@
+{
+  "kota": "Pontianak",
+  "koordinat": {
+    "latitude": -0.0263,
+    "longitude": 109.3425
+  },
+  "tahap_terbaik": "S6_meteorologi",
+  "model_terbaik": "XGBoost",
+  "terkalibrasi": false,
+  "fitur": [
+    "tavg",
+    "rh",
+    "angin_maks",
+    "cerah_jam",
+    "rr",
+    "hujan_hari_ini",
+    "tavg_lag1",
+    "rh_lag1",
+    "rr_lag1",
+    "angin_maks_lag1",
+    "cerah_jam_lag1",
+    "rh_lag2",
+    "rr_lag2",
+    "rr_lag3",
+    "tavg_delta1",
+    "rh_delta1",
+    "angin_maks_delta1",
+    "cerah_jam_delta1",
+    "tavg_roll3_mean",
+    "rh_roll3_mean",
+    "rr_roll3_sum",
+    "hari_hujan_roll3",
+    "cerah_roll3_mean",
+    "tavg_roll7_mean",
+    "rh_roll7_mean",
+    "rh_roll7_std",
+    "rr_roll7_sum",
+    "hari_hujan_roll7",
+    "angin_roll7_mean",
+    "doy_sin",
+    "doy_cos",
+    "tavg_rh_interaksi",
+    "tekanan_msl",
+    "tutupan_awan",
+    "titik_embun",
+    "tmax",
+    "tmin",
+    "depresi_embun",
+    "depresi_embun_lag1",
+    "depresi_embun_roll3_mean",
+    "rentang_suhu",
+    "rentang_suhu_roll3_mean",
+    "tekanan_delta24",
+    "tekanan_delta48",
+    "tekanan_roll7_dev",
+    "streak_hujan",
+    "streak_kering",
+    "arah_angin_sin",
+    "arah_angin_cos",
+    "tutupan_awan_delta1",
+    "tutupan_awan_roll3_mean",
+    "rh_ewma3",
+    "rh_ewma7",
+    "rr_ewma3",
+    "rr_ewma7",
+    "tekanan_ewma3",
+    "tutupan_awan_ewma3"
+  ],
+  "hyperparameter": {
+    "colsample_bytree": 0.8,
+    "learning_rate": 0.03,
+    "max_depth": 3,
+    "min_child_weight": 15,
+    "n_estimators": 250,
+    "reg_lambda": 2.0,
+    "subsample": 0.8
+  },
+  "ambang_optimal_val": 0.48,
+  "ambang_hujan_mm": 1.0,
+  "diperbarui_pada": "2026-12-21 18:49:53",
+  "jumlah_data": {
+    "train": 5906,
+    "val": 1969,
+    "test": 1969
+  },
+  "rentang_tanggal": {
+    "train": [
+      "2000-01-07",
+      "2016-03-08"
+    ],
+    "val": [
+      "2016-03-09",
+      "2021-07-29"
+    ],
+    "test": [
+      "2021-07-30",
+      "2026-12-19"
+    ]
+  },
+  "metrik_val": {
+    "Accuracy": 0.8384966988318944,
+    "Precision": 0.8461101646791596,
+    "NPV": 0.7740384615384616,
+    "Recall": 0.9694209499024072,
+    "F1": 0.9035779260157671,
+    "Brier": 0.12121458371644671,
+    "Ambang": 0.48,
+    "AUC": 0.8233225499409624
+  },
+  "metrik_test": {
+    "Accuracy": 0.8131030980192991,
+    "Precision": 0.8248299319727891,
+    "NPV": 0.7121951219512195,
+    "Recall": 0.9610303830911493,
+    "F1": 0.8877364246491763,
+    "Brier": 0.13503719609054632,
+    "Ambang": 0.48,
+    "AUC": 0.8026173298300114
+  },
+  "metrik_test_ambang_05": {
+    "Accuracy": 0.813610970035551,
+    "Precision": 0.8282770463651975,
+    "NPV": 0.6981981981981982,
+    "Recall": 0.9557463672391017,
+    "F1": 0.8874578350199326,
+    "Brier": 0.13503719609054632,
+    "Ambang": 0.5,
+    "AUC": 0.8026173298300114
+  },
+  "baseline_mayoritas_test": {
+    "Accuracy": 0.7689182326053834,
+    "Precision": 0.7689182326053834,
+    "NPV": 0.0,
+    "Recall": 1.0,
+    "F1": 0.8693654895205283,
+    "Brier": 0.23108176739461656,
+    "Ambang": 0.5,
+    "AUC": 0.5
+  },
+  "baseline_persistensi_test": {
+    "Accuracy": 0.7770441848654139,
+    "Precision": 0.8552544613350959,
+    "NPV": 0.5175438596491229,
+    "Recall": 0.8546895640686922,
+    "F1": 0.8549719193921375,
+    "Brier": 0.2229558151345861,
+    "Ambang": 0.5,
+    "AUC": 0.6866854413750054
+  },
+  "top_5_fitur": [
+    {
+      "fitur": "rr",
+      "kepentingan_mean": 0.07362484939103166,
+      "kepentingan_std": 0.0081628286475283
+    },
+    {
+      "fitur": "doy_cos",
+      "kepentingan_mean": 0.02571341472266171,
+      "kepentingan_std": 0.004331103869059956
+    },
+    {
+      "fitur": "arah_angin_sin",
+      "kepentingan_mean": 0.009021803823653196,
+      "kepentingan_std": 0.002105426362529949
+    },
+    {
+      "fitur": "arah_angin_cos",
+      "kepentingan_mean": 0.005891677675032958,
+      "kepentingan_std": 0.0013753691899904765
+    },
+    {
+      "fitur": "tekanan_roll7_dev",
+      "kepentingan_mean": 0.00475256579615887,
+      "kepentingan_std": 0.0015098259332695565
+    }
+  ]
+}

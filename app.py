@@ -453,10 +453,7 @@ with right:
             </div>
 
             <div style="text-align:center; padding-top:40px;">
-
-            
-
-                <div style="font-size:55px; font-weight:700; color:white;">
+                <div style="font-size:45px; font-weight:700; color:white;">
                     Siap memprediksi!
                 </div>
 

@@ -3,7 +3,6 @@ import joblib
 from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 
-# Pakai preprocessing & split yang sama dengan logregHujan.py (nomor 1 & 2)
 from logregHujan import SEED, load_and_split, report
 
 DATA_PATH = "data/open-meteo-6.22S106.78E15m.csv"

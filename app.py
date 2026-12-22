@@ -1,9 +1,9 @@
-
 import json
 import os
 import urllib.parse
 import urllib.request
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import joblib
 import pandas as pd
@@ -13,11 +13,11 @@ st.set_page_config(page_title="SkyCast", layout="centered")
 
 MODEL_PATH = "model_logreg.joblib"
 KOTA = {
-    "Jakarta": (-6.22, 106.78),
-    "Bandung": (-6.91, 107.61),
-    "Medan": (3.59, 98.67),
-    "Pontianak": (-0.03, 109.34),
-    "Denpasar": (-8.65, 115.22),
+    "Jakarta": (-6.2146, 106.8451),
+    "Bandung": (-6.9175, 107.6191),
+    "Medan": (3.5952, 98.6722),
+    "Pontianak": (-0.0263, 109.3425),
+    "Denpasar": (-8.65, 115.2167),
 }
 HARI = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"]
 
@@ -41,24 +41,6 @@ header[data-testid="stHeader"] { background: transparent; }
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("""
-<style>
-.awan { position: fixed; left: 0; width: 180px; height: 55px; border-radius: 60px;
-        background: white; opacity: .16; pointer-events: none;
-        animation: jalan 90s linear infinite; }
-.awan::before, .awan::after { content: ""; position: absolute; background: white;
-        border-radius: 50%; }
-.awan::before { width: 85px; height: 85px; left: 28px; top: -40px; }
-.awan::after { width: 60px; height: 60px; right: 25px; top: -25px; }
-.a1 { top: 14%; }
-.a2 { top: 45%; scale: .7; animation-duration: 130s; animation-delay: -60s; }
-.a3 { top: 75%; scale: 1.3; animation-duration: 110s; animation-delay: -25s; }
-@keyframes jalan { from { transform: translateX(-300px); }
-                   to { transform: translateX(130vw); } }
-</style>
-<div class="awan a1"></div><div class="awan a2"></div><div class="awan a3"></div>
-""", unsafe_allow_html=True)
-
 
 @st.cache_resource
 def load_model():
@@ -70,7 +52,7 @@ def ambil_cuaca(lat, lon):
     params = urllib.parse.urlencode({
         "latitude": lat,
         "longitude": lon,
-        "current": "temperature_2m,relative_humidity_2m,weather_code",
+        "current": "temperature_2m,relative_humidity_2m,weather_code,is_day",
         "daily": "temperature_2m_mean,relative_humidity_2m_mean,"
                  "temperature_2m_max,temperature_2m_min",
         "timezone": "auto",
@@ -98,6 +80,58 @@ def kondisi(kode):
     return "🌧️ Hujan"
 
 
+LANGIT = {"cerah": ("#0A5BB8", "#2F8FE0"), "malam": ("#07132F", "#1B2F63"),
+          "awan": ("#2E4A73", "#5A7499"), "hujan": ("#17263F", "#3D5273"),
+          "badai": ("#0D1424", "#2B3550"), "kabut": ("#4A5A6E", "#7C8998")}
+CSS_LANGIT = """.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.fx i{position:absolute;display:block}
+.matahari{top:70px;right:8%;width:90px;height:90px;border-radius:50%;background:#FFD65A;animation:pijar 5s ease-in-out infinite}
+.bulan{top:70px;right:8%;width:70px;height:70px;border-radius:50%;box-shadow:-18px 10px 0 #F4F1D0}
+.gumpal{left:0;width:260px;height:70px;border-radius:70px;background:#fff;opacity:.2;filter:blur(3px);animation:geser 80s linear infinite}
+.tetes{top:-30px;width:2px;height:22px;background:#BFE0FF;opacity:.5;animation:jatuh linear infinite}
+.kabut{left:-30%;width:160%;height:110px;background:#fff;opacity:.2;filter:blur(30px);animation:ayun 14s ease-in-out infinite alternate}
+.kilat{inset:0;background:#fff;opacity:0;animation:kilat 7s infinite}
+@keyframes pijar{0%,100%{box-shadow:0 0 40px 15px rgba(255,214,90,.35)}50%{box-shadow:0 0 75px 35px rgba(255,214,90,.5)}}
+@keyframes geser{from{transform:translateX(-300px)}to{transform:translateX(110vw)}}
+@keyframes jatuh{to{transform:translateY(110vh)}}
+@keyframes ayun{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+@keyframes kilat{0%,92%,96%,100%{opacity:0}93%,97%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.fx i{animation:none}.kilat,.tetes{display:none}}"""
+
+
+def animasi(mode):
+    atas, bawah = LANGIT[mode]
+    isi = ""
+    if mode in ("cerah", "malam"):
+        isi += f'<i class="{"matahari" if mode == "cerah" else "bulan"}"></i>'
+    if mode in ("awan", "hujan", "badai", "cerah"):
+        posisi = ["top:9%", "bottom:4%"] if mode == "cerah" else ["top:8%", "top:20%", "bottom:12%", "bottom:2%"]
+        for n, p in enumerate(posisi):
+            isi += f'<i class="gumpal" style="{p};animation-delay:-{n * 23}s"></i>'
+    if mode in ("hujan", "badai"):
+        for n in range(60):
+            isi += f'<i class="tetes" style="left:{n * 37 % 100}%;animation-duration:{0.8 + n % 5 * 0.12}s;animation-delay:-{n % 11 * 0.17}s"></i>'
+    if mode == "badai":
+        isi += '<i class="kilat"></i>'
+    if mode == "kabut":
+        for n, p in enumerate(["top:6%", "top:22%", "bottom:14%", "bottom:0"]):
+            isi += f'<i class="kabut" style="{p};animation-delay:-{n * 5}s"></i>'
+    return (f"<style>{CSS_LANGIT}.stApp{{background:linear-gradient(165deg,{atas},{bawah})}}</style>"
+            f'<div class="fx">{isi}</div>')
+
+
+def mode_cuaca(kode, siang):
+    if kode >= 95:
+        return "badai"
+    if kode >= 51:
+        return "hujan"
+    if kode in (45, 48):
+        return "kabut"
+    if kode >= 2:
+        return "awan"
+    return "cerah" if siang else "malam"
+
+
 model = load_model()
 if model is None:
     st.error(f"{MODEL_PATH} tidak ditemukan. Taruh di folder yang sama dengan app.py.")
@@ -106,12 +140,14 @@ if model is None:
 if "history" not in st.session_state:
     st.session_state.history = []
 
+langit = st.empty()
+mode = "awan"
 st.title("SkyCast")
 cuaca_tab, manual_tab = st.tabs(["Cuaca hari ini", "Cek saat ini"])
 
 with cuaca_tab:
     kota = st.selectbox("Kota", list(KOTA))
-    if st.button("Lihat cuaca hari ini", use_container_width=True):
+    if st.button("Ambil cuaca hari ini", use_container_width=True):
         ambil_cuaca.clear()
         st.session_state.kota = kota
 
@@ -127,7 +163,8 @@ with cuaca_tab:
         except Exception as e:
             st.error(f"Gagal mengambil data cuaca. Cek internet lalu coba lagi. ({e})")
         else:
-            saran = "Bawa payung kamu" if peluang[0] >= 0.5 else "Kemungkinan tidak hujan"
+            mode = mode_cuaca(now["weather_code"], now.get("is_day", 1))
+            saran = "Bawa payung" if peluang[0] >= 0.5 else "Kemungkinan tidak hujan"
             st.markdown(f"""
 <div class="hero">
 <div class="cond">{kota}</div>
@@ -164,8 +201,9 @@ with manual_tab:
     if st.button("Prediksi sekarang", use_container_width=True):
         p = float(peluang_hujan([suhu_m], [lembap_m])[0])
         hasil = "Hujan" if p >= 0.5 else "Tidak hujan"
+        mode = "hujan" if p >= 0.5 else "cerah"
         st.session_state.history.insert(0, {
-            "Waktu": datetime.now().strftime("%H:%M:%S"),
+            "Waktu": datetime.now(ZoneInfo("Asia/Jakarta")).strftime("%H:%M:%S"),
             "Kota": kota_m,
             "Suhu": f"{suhu_m}°C",
             "Kelembapan": f"{lembap_m}%",
@@ -184,3 +222,15 @@ with manual_tab:
         st.button("Hapus riwayat", on_click=st.session_state.history.clear)
     else:
         st.info("Belum ada riwayat prediksi.")
+
+with st.expander("Tentang model dan keterbatasannya"):
+    st.markdown("""
+- Memprediksi hujan **hari yang sama** (minimal 1 mm) dari suhu dan kelembapan rata-rata harian.
+- Model: Logistic Regression, dilatih dengan data Jakarta. Kota lain belum diuji.
+- Akurasi pada data uji Jakarta: 85,5%.
+- Informasi pendukung, bukan pengganti prakiraan resmi BMKG.
+- Mendukung SDG 11: kota dan permukiman berkelanjutan.
+- Data cuaca: [Open-Meteo.com](https://open-meteo.com/), lisensi CC BY 4.0.
+""")
+
+langit.markdown(animasi(mode), unsafe_allow_html=True)

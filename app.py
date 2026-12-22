@@ -11,7 +11,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-MODEL_PATH = "model_best.joblib"
+MODEL_PATH = "model_logreg.joblib"   
 
 KOTA = [
     "Jakarta",

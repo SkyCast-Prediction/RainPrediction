@@ -292,7 +292,7 @@ st.html("""
 
     <div class="subtitle">
         Geser suhu dan kelembapan, nanti AI kasih
-        tebakan hari ini hujan atau enggak.
+        tebakan hari ini hujan atau tidak.
     </div>
 </div>
 """)
@@ -311,7 +311,7 @@ with left:
 
         st.html("""
         <div class="card-title">
-            🌤️ Input Kondisi Cuaca
+            Input Kondisi Cuaca
         </div>
         <div class="section-label">
             1. Kota

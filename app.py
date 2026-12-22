@@ -111,7 +111,7 @@ cuaca_tab, manual_tab = st.tabs(["Cuaca hari ini", "Cek saat ini"])
 
 with cuaca_tab:
     kota = st.selectbox("Kota", list(KOTA))
-    if st.button("Ambil cuaca hari ini", use_container_width=True):
+    if st.button("Lihat cuaca hari ini", use_container_width=True):
         ambil_cuaca.clear()
         st.session_state.kota = kota
 
@@ -127,7 +127,7 @@ with cuaca_tab:
         except Exception as e:
             st.error(f"Gagal mengambil data cuaca. Cek internet lalu coba lagi. ({e})")
         else:
-            saran = "Bawa payung" if peluang[0] >= 0.5 else "Kemungkinan tidak hujan"
+            saran = "Bawa payung kamu" if peluang[0] >= 0.5 else "Kemungkinan tidak hujan"
             st.markdown(f"""
 <div class="hero">
 <div class="cond">{kota}</div>

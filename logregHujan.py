@@ -53,11 +53,11 @@ def main(path):
     print(f"Label: {mode}, ambang {RAIN_MM} mm")
     print(f"Train: {len(X_tr)} hari | Test: {len(X_te)} hari | proporsi hujan train: {y_tr.mean():.2%}")
 
-    # 1) Naive baseline
+
     base = DummyClassifier(strategy="most_frequent").fit(X_tr, y_tr)
     report("Baseline (kelas mayoritas)", base, X_te, y_te)
 
-    # 2) Logistic Regression 
+    
     pipe = Pipeline([("scale", StandardScaler()),
                      ("clf", LogisticRegression(max_iter=1000, random_state=SEED))])
     grid = {"clf__C": [0.01, 0.1, 1, 10, 100], "clf__class_weight": [None, "balanced"]}

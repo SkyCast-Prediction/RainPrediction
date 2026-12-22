@@ -580,7 +580,7 @@ st.html("""
         font-weight:700;
         color:white;
     ">
-        📋 Riwayat prediksi
+        Riwayat prediksi
     </div>
 
     <div style="

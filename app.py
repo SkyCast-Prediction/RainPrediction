@@ -4,9 +4,6 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-# ==========================================
-# 1. CONFIGURATION
-# ==========================================
 
 st.set_page_config(
     page_title="SkyCast - Weather Prediction",
@@ -24,9 +21,6 @@ KOTA = [
     "Denpasar"
 ]
 
-# ==========================================
-# 2. LOAD MODEL
-# ==========================================
 
 @st.cache_resource
 def load_model():
@@ -36,9 +30,6 @@ def load_model():
 
 model = load_model()
 
-# ==========================================
-# 3. SESSION STATE
-# ==========================================
 
 if "history" not in st.session_state:
     st.session_state.history = []
@@ -46,9 +37,6 @@ if "history" not in st.session_state:
 if "result" not in st.session_state:
     st.session_state.result = None
 
-# ==========================================
-# 4. CUSTOM CSS
-# ==========================================
 
 st.markdown("""
 <style>
@@ -294,9 +282,6 @@ st.html("""
 </div>
 """)
 
-# ==========================================
-# 6. INPUT CUACA
-# ==========================================
 
 left, right = st.columns([1, 1], gap="medium")
 
@@ -372,9 +357,7 @@ with left:
             use_container_width=True
         )
 
-# ==========================================
-# 7. PROSES PREDIKSI
-# ==========================================
+
 
 if prediksi_button:
     if model is None:
@@ -421,9 +404,6 @@ if prediksi_button:
         except Exception as e:
             st.error(f"Prediksi gagal: {e}")
 
-# ==========================================
-# 8. HASIL PREDIKSI
-# ==========================================
 
 with right:
     result = st.session_state.result
@@ -525,9 +505,6 @@ with right:
         )
         st.progress(no_rain)
 
-# ==========================================
-# 9. RIWAYAT PREDIKSI
-# ==========================================
 
 st.html("""
 <div class="history-card">

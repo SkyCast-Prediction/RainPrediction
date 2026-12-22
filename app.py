@@ -1,9 +1,8 @@
-
-import streamlit as st
-import pandas as pd
-import joblib
 import os
 from datetime import datetime
+import joblib
+import pandas as pd
+import streamlit as st
 
 # ==========================================
 # 1. CONFIGURATION
@@ -214,7 +213,7 @@ header[data-testid="stHeader"] {
     font-size: 30px;
     font-weight: 800;
     color: white;
-    margin-top: 10px;
+    margin-top: 18px;
 }
 
 .result-description {
@@ -276,7 +275,6 @@ div[data-testid="stProgress"] > div > div {
 </style>
 """, unsafe_allow_html=True)
 
-
 # ==========================================
 # 5. HEADER
 # ==========================================
@@ -296,8 +294,6 @@ st.html("""
 </div>
 """)
 
-
-
 # ==========================================
 # 6. INPUT CUACA
 # ==========================================
@@ -305,9 +301,7 @@ st.html("""
 left, right = st.columns([1, 1], gap="medium")
 
 with left:
-
     with st.container(key="input_card"):
-
         st.html("""
         <div class="card-title">
             Input Kondisi Cuaca
@@ -319,8 +313,7 @@ with left:
 
         kota = st.radio(
             "Pilih kota",
-            ["Jakarta", "Bandung", "Medan",
-             "Pontianak", "Denpasar"],
+            KOTA,
             index=0,
             horizontal=True,
             label_visibility="collapsed"
@@ -384,36 +377,30 @@ with left:
 # ==========================================
 
 if prediksi_button:
-
     if model is None:
-
         st.error(
             "File model_best.joblib tidak ditemukan. "
             "Pastikan file berada di folder yang sama dengan app.py."
         )
-
     else:
-
         try:
-
             data_input = pd.DataFrame(
                 [[suhu, kelembapan]],
                 columns=["Tavg", "RH_avg"]
             )
 
             prediction = int(model.predict(data_input)[0])
-
             probabilities = model.predict_proba(data_input)[0]
-
             classes = list(model.classes_)
 
-            rain_index = classes.index(1)
+            if 1 in classes:
+                rain_index = classes.index(1)
+                rain_probability = float(probabilities[rain_index])
+            else:
+                rain_probability = 0.0
 
-            rain_probability = float(
-                probabilities[rain_index]
-            )
-
-            no_rain_probability = 1 - rain_probability
+            no_rain_probability = max(0.0, min(1.0, 1.0 - rain_probability))
+            rain_probability = max(0.0, min(1.0, rain_probability))
 
             st.session_state.result = {
                 "prediction": prediction,
@@ -432,7 +419,6 @@ if prediksi_button:
             })
 
         except Exception as e:
-
             st.error(f"Prediksi gagal: {e}")
 
 # ==========================================
@@ -440,11 +426,9 @@ if prediksi_button:
 # ==========================================
 
 with right:
-
     result = st.session_state.result
 
     if result is None:
-
         st.html("""
         <div class="result-card">
             <div class="card-title">
@@ -460,29 +444,22 @@ with right:
                     Masukkan suhu dan kelembapan,<br>
                     lalu tekan tombol Prediksi.
                 </div>
-
             </div>
         </div>
         """)
-
     else:
-
         rain = result["rain_probability"]
         no_rain = result["no_rain_probability"]
         kota_hasil = result["kota"]
 
         if result["prediction"] == 1:
-
             status = "HUJAN"
-
             description = (
                 "Bawa payung, ya. Kondisi ini diprediksi "
                 "berpotensi hujan."
             )
-
         else:
             status = "TIDAK HUJAN"
-
             description = (
                 "Cuaca diprediksi tidak hujan. "
                 "Tetap perhatikan kondisi sekitar."
@@ -490,13 +467,11 @@ with right:
 
         result_html = f"""
         <div class="result-card">
-
             <div class="card-title">
                 Hasil prediksi · {kota_hasil}
             </div>
 
             <div style="text-align:center; padding:10px 0;">
-
                 <div style="
                     width:125px;
                     height:125px;
@@ -509,7 +484,6 @@ with right:
                     justify-content:center;
                     box-shadow:0 0 20px rgba(255,211,78,0.2);
                 ">
-
                     <div style="
                         font-size:28px;
                         font-weight:800;
@@ -524,11 +498,6 @@ with right:
                     ">
                         kemungkinan hujan
                     </div>
-
-                </div>
-
-                <div style="font-size:34px; margin-top:10px;">
-                    {icon}
                 </div>
 
                 <div class="result-title">
@@ -538,14 +507,9 @@ with right:
                 <div class="result-description">
                     {description}
                 </div>
-
             </div>
-
         </div>
         """
-
-        # Gunakan st.html agar HTML dirender,
-        # bukan ditampilkan sebagai teks kode.
 
         st.html(result_html)
 
@@ -553,16 +517,13 @@ with right:
             f'<div class="prob-label">Probabilitas hujan — {rain:.1%}</div>',
             unsafe_allow_html=True
         )
-
         st.progress(rain)
 
         st.markdown(
             f'<div class="prob-label">Probabilitas tidak hujan — {no_rain:.1%}</div>',
             unsafe_allow_html=True
         )
-
         st.progress(no_rain)
-
 
 # ==========================================
 # 9. RIWAYAT PREDIKSI
@@ -570,7 +531,6 @@ with right:
 
 st.html("""
 <div class="history-card">
-
     <div style="
         font-size:19px;
         font-weight:700;
@@ -585,12 +545,10 @@ st.html("""
     ">
         Daftar hasil prediksi yang sudah dilakukan.
     </div>
-
 </div>
 """)
 
 if st.session_state.history:
-
     df_history = pd.DataFrame(st.session_state.history)
 
     col1, col2 = st.columns([1, 1])
@@ -613,21 +571,14 @@ if st.session_state.history:
         use_container_width=True,
         hide_index=True
     )
-
 else:
     st.info("Belum ada riwayat prediksi. Coba lakukan prediksi pertama!")
 
-
 st.html("""
 <div class="footer-text">
-
     SKYCAST · WEATHER PREDICTION SYSTEM
-
     <br><br>
-
     Model Machine Learning berbasis data cuaca.
-
     <br><br>
-
 </div>
 """)

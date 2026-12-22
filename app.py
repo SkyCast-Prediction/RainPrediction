@@ -291,7 +291,7 @@ st.html("""
 
     <div class="subtitle">
         Geser suhu dan kelembapan, nanti AI kasih
-        tebakan hari ini hujan atau tidak.
+        prediksi hari ini hujan atau tidak.
     </div>
 </div>
 """)
@@ -473,7 +473,6 @@ with right:
 
         if result["prediction"] == 1:
 
-            icon = "🌧️"
             status = "HUJAN"
 
             description = (
@@ -482,8 +481,6 @@ with right:
             )
 
         else:
-
-            icon = "☀️"
             status = "TIDAK HUJAN"
 
             description = (
@@ -631,9 +628,6 @@ st.html("""
     Model Machine Learning berbasis data cuaca.
 
     <br><br>
-
-    Hasil prediksi merupakan informasi pendukung,
-    bukan pengganti prakiraan resmi BMKG.
 
 </div>
 """)

@@ -620,9 +620,6 @@ if st.session_state.history:
 else:
     st.info("Belum ada riwayat prediksi. Coba lakukan prediksi pertama!")
 
-# ==========================================
-# 10. FOOTER
-# ==========================================
 
 st.html("""
 <div class="footer-text">
@@ -631,7 +628,7 @@ st.html("""
 
     <br><br>
 
-    Model Machine Learning berbasis data cuaca Jakarta 2015–2024.
+    Model Machine Learning berbasis data cuaca.
 
     <br><br>
 

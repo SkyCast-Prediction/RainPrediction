@@ -52,8 +52,7 @@ def main(path):
     print("=== Perbandingan Model (data test) ===")
     print(hasil.round(4).to_string())
     hasil.to_csv("hasil_evaluasi.csv")
-
-    # Versi persen, siap dipindah ke tabel laporan
+  
     persen = hasil.copy()
     for k in ["Accuracy", "Precision", "Recall", "F1"]:
         persen[k] = (persen[k] * 100).round(2)
@@ -61,7 +60,6 @@ def main(path):
     print("\n=== Format laporan (%) ===")
     print(persen.to_string())
 
-    # Kurva ROC
     if y_te.nunique() > 1:
         fig, ax = plt.subplots(figsize=(6, 5))
         for n in ["Logistic Regression", "Random Forest", "Gradient Boosting"]:

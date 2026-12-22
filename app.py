@@ -1,9 +1,9 @@
-
 import json
 import os
 import urllib.parse
 import urllib.request
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import joblib
 import pandas as pd
@@ -13,11 +13,11 @@ st.set_page_config(page_title="SkyCast", layout="centered")
 
 MODEL_PATH = "model_logreg.joblib"
 KOTA = {
-    "Jakarta": (-6.22, 106.78),
-    "Bandung": (-6.91, 107.61),
-    "Medan": (3.59, 98.67),
-    "Pontianak": (-0.03, 109.34),
-    "Denpasar": (-8.65, 115.22),
+    "Jakarta": (-6.2146, 106.8451),
+    "Bandung": (-6.9175, 107.6191),
+    "Medan": (3.5952, 98.6722),
+    "Pontianak": (-0.0263, 109.3425),
+    "Denpasar": (-8.65, 115.2167),
 }
 HARI = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"]
 
@@ -38,23 +38,15 @@ header[data-testid="stHeader"] { background: transparent; }
 .row { display: flex; gap: 8px; overflow-x: auto; }
 .cell { flex: 1; min-width: 82px; text-align: center; padding: 12px 6px;
         border-radius: 14px; background: rgba(255,255,255,.12); }
-</style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-<style>
 .awan { position: fixed; left: 0; width: 180px; height: 55px; border-radius: 60px;
-        background: white; opacity: .16; pointer-events: none;
-        animation: jalan 90s linear infinite; }
-.awan::before, .awan::after { content: ""; position: absolute; background: white;
-        border-radius: 50%; }
+        background: white; opacity: .16; pointer-events: none; animation: jalan 90s linear infinite; }
+.awan::before, .awan::after { content: ""; position: absolute; background: white; border-radius: 50%; }
 .awan::before { width: 85px; height: 85px; left: 28px; top: -40px; }
 .awan::after { width: 60px; height: 60px; right: 25px; top: -25px; }
 .a1 { top: 14%; }
 .a2 { top: 45%; scale: .7; animation-duration: 130s; animation-delay: -60s; }
 .a3 { top: 75%; scale: 1.3; animation-duration: 110s; animation-delay: -25s; }
-@keyframes jalan { from { transform: translateX(-300px); }
-                   to { transform: translateX(130vw); } }
+@keyframes jalan { from { transform: translateX(-300px); } to { transform: translateX(130vw); } }
 </style>
 <div class="awan a1"></div><div class="awan a2"></div><div class="awan a3"></div>
 """, unsafe_allow_html=True)
@@ -111,7 +103,7 @@ cuaca_tab, manual_tab = st.tabs(["Cuaca hari ini", "Cek saat ini"])
 
 with cuaca_tab:
     kota = st.selectbox("Kota", list(KOTA))
-    if st.button("Lihat cuaca hari ini", use_container_width=True):
+    if st.button("Ambil cuaca hari ini", use_container_width=True):
         ambil_cuaca.clear()
         st.session_state.kota = kota
 
@@ -127,7 +119,7 @@ with cuaca_tab:
         except Exception as e:
             st.error(f"Gagal mengambil data cuaca. Cek internet lalu coba lagi. ({e})")
         else:
-            saran = "Bawa payung kamu" if peluang[0] >= 0.5 else "Kemungkinan tidak hujan"
+            saran = "Bawa payung" if peluang[0] >= 0.5 else "Kemungkinan tidak hujan"
             st.markdown(f"""
 <div class="hero">
 <div class="cond">{kota}</div>
@@ -165,7 +157,7 @@ with manual_tab:
         p = float(peluang_hujan([suhu_m], [lembap_m])[0])
         hasil = "Hujan" if p >= 0.5 else "Tidak hujan"
         st.session_state.history.insert(0, {
-            "Waktu": datetime.now().strftime("%H:%M:%S"),
+            "Waktu": datetime.now(ZoneInfo("Asia/Jakarta")).strftime("%H:%M:%S"),
             "Kota": kota_m,
             "Suhu": f"{suhu_m}°C",
             "Kelembapan": f"{lembap_m}%",
@@ -184,3 +176,13 @@ with manual_tab:
         st.button("Hapus riwayat", on_click=st.session_state.history.clear)
     else:
         st.info("Belum ada riwayat prediksi.")
+
+with st.expander("Tentang model dan keterbatasannya"):
+    st.markdown("""
+- Memprediksi hujan **hari yang sama** (minimal 1 mm) dari suhu dan kelembapan rata-rata harian.
+- Model: Logistic Regression, dilatih dengan data Jakarta. Kota lain belum diuji.
+- Akurasi pada data uji Jakarta: 85,5%.
+- Informasi pendukung, bukan pengganti prakiraan resmi BMKG.
+- Mendukung SDG 11: kota dan permukiman berkelanjutan.
+- Data cuaca: [Open-Meteo.com](https://open-meteo.com/), lisensi CC BY 4.0.
+""")

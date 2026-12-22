@@ -11,7 +11,6 @@ from datetime import datetime
 
 st.set_page_config(
     page_title="SkyCast - Weather Prediction",
-    page_icon="🌧️",
     layout="wide",
     initial_sidebar_state="collapsed"
 )

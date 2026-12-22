@@ -41,6 +41,24 @@ header[data-testid="stHeader"] { background: transparent; }
 </style>
 """, unsafe_allow_html=True)
 
+st.markdown("""
+<style>
+.awan { position: fixed; left: 0; width: 180px; height: 55px; border-radius: 60px;
+        background: white; opacity: .16; pointer-events: none;
+        animation: jalan 90s linear infinite; }
+.awan::before, .awan::after { content: ""; position: absolute; background: white;
+        border-radius: 50%; }
+.awan::before { width: 85px; height: 85px; left: 28px; top: -40px; }
+.awan::after { width: 60px; height: 60px; right: 25px; top: -25px; }
+.a1 { top: 14%; }
+.a2 { top: 45%; scale: .7; animation-duration: 130s; animation-delay: -60s; }
+.a3 { top: 75%; scale: 1.3; animation-duration: 110s; animation-delay: -25s; }
+@keyframes jalan { from { transform: translateX(-300px); }
+                   to { transform: translateX(130vw); } }
+</style>
+<div class="awan a1"></div><div class="awan a2"></div><div class="awan a3"></div>
+""", unsafe_allow_html=True)
+
 
 @st.cache_resource
 def load_model():

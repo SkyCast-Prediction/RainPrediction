@@ -48,13 +48,14 @@ header[data-testid="stHeader"] { background: transparent; }
         text-align: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.15); }
 .bar { height: 5px; border-radius: 5px; background: rgba(0,0,0,.25); position: relative; }
 .bar span { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: linear-gradient(90deg,#FFC14D,#FF8A3D); }
-.kartu, .hero, [role="tabpanel"], [data-testid="stExpander"] details {
+.kartu, .hero, [role="tabpanel"]:not(:has(.kartu)), [data-testid="stExpander"] details {
   background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
   backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid rgba(255,255,255,.25); border-radius: 22px;
   box-shadow: 0 8px 32px rgba(0,10,40,.22); }
 .hero { padding: 24px 16px; margin: 12px 0 16px; }
-[role="tabpanel"] { padding: 18px !important; margin-top: 10px; }
+[role="tabpanel"]:not(:has(.kartu)) { padding: 18px !important; margin-top: 10px; }
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary:hover { background: transparent !important; }
 </style>
 """, unsafe_allow_html=True)
 

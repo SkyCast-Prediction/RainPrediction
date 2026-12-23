@@ -1,5 +1,6 @@
 import json
 import os
+import random
 import urllib.parse
 import urllib.request
 from datetime import datetime
@@ -81,7 +82,7 @@ def kartu_hari(d, peluang):
         baris += (f'<div class="hari"><div>{nama}</div><div>{"🌧️" if p >= 0.5 else "⛅"}<div class="persen">{p:.0%}</div></div>'
                   f'<div>{a:.0f}°</div><div class="bar"><span style="left:{(a - lo) / lebar * 100:.0f}%;'
                   f'right:{(hi - b) / lebar * 100:.0f}%"></span></div><div>{b:.0f}°</div></div>')
-    return f'<div class="kartu"><div class="judul">PRAKIRAAN 7 HARI · peluang hujan dari model SkyCast</div>{baris}</div>'
+    return f'<div class="kartu"><div class="judul">📅 PRAKIRAAN 7 HARI · peluang hujan dari model SkyCast</div>{baris}</div>'
 
 
 def peluang_hujan(suhu, lembap):
@@ -106,38 +107,64 @@ LANGIT = {"cerah": ("#0A5BB8", "#2F8FE0"), "malam": ("#07132F", "#1B2F63"),
           "badai": ("#0D1424", "#2B3550"), "kabut": ("#4A5A6E", "#7C8998")}
 CSS_LANGIT = """.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .fx i{position:absolute;display:block}
-.matahari{top:70px;right:8%;width:90px;height:90px;border-radius:50%;background:#FFD65A;animation:pijar 5s ease-in-out infinite}
-.bulan{top:70px;right:8%;width:70px;height:70px;border-radius:50%;box-shadow:-18px 10px 0 #F4F1D0}
-.gumpal{left:0;width:260px;height:70px;border-radius:70px;background:#fff;opacity:.2;filter:blur(3px);animation:geser 80s linear infinite}
-.tetes{top:-30px;width:2px;height:22px;background:#BFE0FF;opacity:.5;animation:jatuh linear infinite}
-.kabut{left:-30%;width:160%;height:110px;background:#fff;opacity:.2;filter:blur(30px);animation:ayun 14s ease-in-out infinite alternate}
-.kilat{inset:0;background:#fff;opacity:0;animation:kilat 7s infinite}
-@keyframes pijar{0%,100%{box-shadow:0 0 40px 15px rgba(255,214,90,.35)}50%{box-shadow:0 0 75px 35px rgba(255,214,90,.5)}}
-@keyframes geser{from{transform:translateX(-300px)}to{transform:translateX(110vw)}}
-@keyframes jatuh{to{transform:translateY(110vh)}}
-@keyframes ayun{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
-@keyframes kilat{0%,92%,96%,100%{opacity:0}93%,97%{opacity:.35}}
-@media (prefers-reduced-motion:reduce){.fx i{animation:none}.kilat,.tetes{display:none}}"""
+.matahari{top:-110px;right:-60px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#fff 0,#FFF3C4 9%,rgba(255,214,90,.55) 18%,rgba(255,190,80,.18) 42%,transparent 70%);animation:pijar 7s ease-in-out infinite}
+.bulan{top:80px;right:9%;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#D9DDE8 60%,#AEB6CC);box-shadow:0 0 45px 14px rgba(200,215,255,.25)}
+.awan{left:0;right:0;background-repeat:repeat-x;background-size:900px 100%;animation:geser linear infinite}
+.atas{top:0;height:380px;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.bawah{bottom:0;height:260px;-webkit-mask-image:linear-gradient(transparent,#000 75%);mask-image:linear-gradient(transparent,#000 75%)}
+.hujan{inset:0;background-size:400px 600px;animation:jatuh linear infinite}
+.bintang{inset:0 0 40% 0;background-image:radial-gradient(1.5px 1.5px at 30px 40px,#fff,transparent),radial-gradient(1px 1px at 140px 110px,#fff,transparent),radial-gradient(1px 1px at 230px 30px,#fff,transparent);background-size:270px 190px;animation:kedip 4s ease-in-out infinite alternate}
+.kilat{inset:0;background:radial-gradient(ellipse at 70% 0,#fff,transparent 65%);opacity:0;animation:kilat 8s infinite}
+@keyframes pijar{50%{transform:scale(1.08)}}
+@keyframes geser{to{background-position-x:900px}}
+@keyframes jatuh{to{background-position:-400px 2400px}}
+@keyframes kedip{to{opacity:.35}}
+@keyframes kilat{0%,90%,94%,100%{opacity:0}91%{opacity:.7}93%{opacity:.15}95%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.fx i{animation:none}.kilat,.hujan{display:none}}"""
+
+
+def gambar(isi, w, h):
+    svg = f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}'>{isi}</svg>"
+    return f'url("data:image/svg+xml,{urllib.parse.quote(svg)}")'
+
+
+def tekstur_awan(seed, warna, tebal):
+    r, g, b = warna
+    return gambar(
+        f"<filter id='f' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>"
+        f"<feTurbulence type='fractalNoise' baseFrequency='0.005 0.011' numOctaves='5' seed='{seed}' stitchTiles='stitch'/>"
+        f"<feColorMatrix values='0 0 0 0 {r} 0 0 0 0 {g} 0 0 0 0 {b} {tebal} 0 0 0 {-tebal * 0.46:.2f}'/></filter>"
+        f"<rect width='900' height='400' filter='url(#f)'/>", 900, 400)
+
+
+def tekstur_hujan(seed, jumlah, panjang, alpha):
+    acak = random.Random(seed)
+    garis = ""
+    for _ in range(jumlah):
+        x, y = acak.randint(20, 390), acak.randint(0, 600 - panjang)
+        garis += f"<path d='M{x} {y}l{-panjang / 6:.1f} {panjang}' stroke='#D6E8FF' stroke-opacity='{alpha}' stroke-width='1.2'/>"
+    return gambar(garis, 400, 600)
 
 
 def animasi(mode):
     atas, bawah = LANGIT[mode]
     isi = ""
-    if mode in ("cerah", "malam"):
-        isi += f'<i class="{"matahari" if mode == "cerah" else "bulan"}"></i>'
-    if mode in ("awan", "hujan", "badai", "cerah"):
-        posisi = ["top:9%", "bottom:4%"] if mode == "cerah" else ["top:8%", "top:20%", "bottom:12%", "bottom:2%"]
-        for n, p in enumerate(posisi):
-            isi += f'<i class="gumpal" style="{p};animation-delay:-{n * 23}s"></i>'
+    if mode == "cerah":
+        isi += '<i class="matahari"></i>'
+    if mode == "malam":
+        isi += '<i class="bintang"></i><i class="bulan"></i>'
+    warna = (.55, .6, .68) if mode in ("hujan", "badai") else (1, 1, 1)
+    tebal = {"cerah": 2.2, "malam": 1.6, "awan": 3.5, "hujan": 3.8, "badai": 4.2, "kabut": 3}[mode]
+    for kelas, seed, durasi in [("atas", 3, 120), ("atas", 11, 70), ("bawah", 7, 90)]:
+        isi += (f"<i class='awan {kelas}' style='background-image:{tekstur_awan(seed, warna, tebal)};"
+                f"animation-duration:{durasi}s'></i>")
     if mode in ("hujan", "badai"):
-        for n in range(60):
-            isi += f'<i class="tetes" style="left:{n * 37 % 100}%;animation-duration:{0.8 + n % 5 * 0.12}s;animation-delay:-{n % 11 * 0.17}s"></i>'
+        for seed, jumlah, panjang, alpha, durasi in [(1, 70, 14, .25, 1.3), (2, 45, 24, .4, .9), (3, 20, 40, .55, .6)]:
+            isi += (f"<i class='hujan' style='background-image:{tekstur_hujan(seed, jumlah, panjang, alpha)};"
+                    f"animation-duration:{durasi * 4:.1f}s'></i>")
     if mode == "badai":
         isi += '<i class="kilat"></i>'
-    if mode == "kabut":
-        for n, p in enumerate(["top:6%", "top:22%", "bottom:14%", "bottom:0"]):
-            isi += f'<i class="kabut" style="{p};animation-delay:-{n * 5}s"></i>'
-    return (f"<style>{CSS_LANGIT}.stApp{{background:linear-gradient(165deg,{atas},{bawah})}}</style>"
+    return (f"<style>{CSS_LANGIT}.stApp{{background:linear-gradient(180deg,{atas},{bawah})}}</style>"
             f'<div class="fx">{isi}</div>')
 
 
@@ -168,7 +195,7 @@ cuaca_tab, manual_tab = st.tabs(["Cuaca hari ini", "Cek saat ini"])
 
 with cuaca_tab:
     kota = st.selectbox("Kota", list(KOTA))
-    if st.button("Lihat cuaca hari ini", use_container_width=True):
+    if st.button("Ambil cuaca hari ini", use_container_width=True):
         ambil_cuaca.clear()
         st.session_state.kota = kota
 

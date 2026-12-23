@@ -38,6 +38,15 @@ header[data-testid="stHeader"] { background: transparent; }
 .row { display: flex; gap: 8px; overflow-x: auto; }
 .cell { flex: 1; min-width: 82px; text-align: center; padding: 12px 6px;
         border-radius: 14px; background: rgba(255,255,255,.12); }
+.hero { text-shadow: 0 1px 8px rgba(0,0,0,.25); }
+.temp { font-weight: 200 !important; font-size: 110px !important; }
+.kartu { background: rgba(30,45,75,.32); backdrop-filter: blur(14px); border-radius: 18px; padding: 14px 16px; margin-bottom: 14px; }
+.judul { font-size: 12px; opacity: .7; border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 8px; }
+.persen { color: #7FD4FF; font-size: 12px; font-weight: 600; min-height: 18px; }
+.hari { display: grid; grid-template-columns: 62px 48px 34px 1fr 34px; gap: 10px; align-items: center;
+        text-align: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+.bar { height: 5px; border-radius: 5px; background: rgba(0,0,0,.25); position: relative; }
+.bar span { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: linear-gradient(90deg,#FFC14D,#FF8A3D); }
 </style>
 """, unsafe_allow_html=True)
 
@@ -63,6 +72,18 @@ def ambil_cuaca(lat, lon):
         return json.load(res)
 
 
+def kartu_hari(d, peluang):
+    lo, hi = min(d["temperature_2m_min"]), max(d["temperature_2m_max"])
+    lebar = max(hi - lo, 1)
+    baris = ""
+    for i, (tgl, a, b, p) in enumerate(zip(d["time"], d["temperature_2m_min"], d["temperature_2m_max"], peluang)):
+        nama = "Hari ini" if i == 0 else HARI[pd.Timestamp(tgl).weekday()]
+        baris += (f'<div class="hari"><div>{nama}</div><div>{"🌧️" if p >= 0.5 else "⛅"}<div class="persen">{p:.0%}</div></div>'
+                  f'<div>{a:.0f}°</div><div class="bar"><span style="left:{(a - lo) / lebar * 100:.0f}%;'
+                  f'right:{(hi - b) / lebar * 100:.0f}%"></span></div><div>{b:.0f}°</div></div>')
+    return f'<div class="kartu"><div class="judul">📅 PRAKIRAAN 7 HARI · peluang hujan dari model SkyCast</div>{baris}</div>'
+
+
 def peluang_hujan(suhu, lembap):
     X = pd.DataFrame({"Tavg": suhu, "RH_avg": lembap})
     return model.predict_proba(X)[:, list(model.classes_).index(1)]
@@ -81,7 +102,7 @@ def kondisi(kode):
 
 
 LANGIT = {"cerah": ("#0A5BB8", "#2F8FE0"), "malam": ("#07132F", "#1B2F63"),
-          "awan": ("#2E4A73", "#5A7499"), "hujan": ("#17263F", "#3D5273"),
+          "awan": ("#2E4A73", "#5A7499"), "hujan": ("#48586F", "#6C7C91"),
           "badai": ("#0D1424", "#2B3550"), "kabut": ("#4A5A6E", "#7C8998")}
 CSS_LANGIT = """.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .fx i{position:absolute;display:block}
@@ -176,12 +197,8 @@ with cuaca_tab:
 <div>{saran}</div>
 </div>""", unsafe_allow_html=True)
 
-            st.subheader("7 hari ke depan")
-            cells = ""
-            for tgl, hi, p in zip(d["time"], d["temperature_2m_max"], peluang):
-                nama = HARI[pd.Timestamp(tgl).weekday()]
-                cells += f'<div class="cell">{nama}<br><b>{hi:.0f}°</b><br>💧 {p:.0%}</div>'
-            st.markdown(f'<div class="row">{cells}</div>', unsafe_allow_html=True)
+            st.markdown(kartu_hari(d, peluang), unsafe_allow_html=True)
+            st.caption("Peluang hujan dihitung oleh model SkyCast.")
 
             st.caption(
                 f"Model memakai rata-rata harian: {suhu[0]:.1f}°C dan {lembap[0]:.0f}%. "

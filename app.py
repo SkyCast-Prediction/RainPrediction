@@ -274,8 +274,7 @@ with manual_tab:
 with st.expander("Tentang model dan keterbatasannya"):
     st.markdown("""
 - Memprediksi hujan **hari yang sama** (minimal 1 mm) dari suhu dan kelembapan rata-rata harian.
-- Model: Logistic Regression, dilatih dengan data Jakarta. Kota lain belum diuji.
-- Akurasi pada data uji Jakarta: 85,5%.
+- Model: Logistic Regression.
 - Informasi pendukung, bukan pengganti prakiraan resmi BMKG.
 - Mendukung SDG 11: kota dan permukiman berkelanjutan.
 - Data cuaca: [Open-Meteo.com](https://open-meteo.com/), lisensi CC BY 4.0.

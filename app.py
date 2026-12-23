@@ -81,7 +81,7 @@ def kartu_hari(d, peluang):
         baris += (f'<div class="hari"><div>{nama}</div><div>{"🌧️" if p >= 0.5 else "⛅"}<div class="persen">{p:.0%}</div></div>'
                   f'<div>{a:.0f}°</div><div class="bar"><span style="left:{(a - lo) / lebar * 100:.0f}%;'
                   f'right:{(hi - b) / lebar * 100:.0f}%"></span></div><div>{b:.0f}°</div></div>')
-    return f'<div class="kartu"><div class="judul">📅 PRAKIRAAN 7 HARI · peluang hujan dari model SkyCast</div>{baris}</div>'
+    return f'<div class="kartu"><div class="judul">PRAKIRAAN 7 HARI · peluang hujan dari model SkyCast</div>{baris}</div>'
 
 
 def peluang_hujan(suhu, lembap):
@@ -168,7 +168,7 @@ cuaca_tab, manual_tab = st.tabs(["Cuaca hari ini", "Cek saat ini"])
 
 with cuaca_tab:
     kota = st.selectbox("Kota", list(KOTA))
-    if st.button("Ambil cuaca hari ini", use_container_width=True):
+    if st.button("Lihat cuaca hari ini", use_container_width=True):
         ambil_cuaca.clear()
         st.session_state.kota = kota
 
